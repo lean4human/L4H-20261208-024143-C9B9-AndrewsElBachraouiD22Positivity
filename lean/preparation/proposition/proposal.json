@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For fixed parameters $(k,m)=(2,2)$, define the integers $D'(2,2,n)$ by the formal power series",
+      "id": "coefficient-definition",
+      "lean_fragment": "noncomputable def andrewsElBachraouiD22Coeff (n : ℕ) : ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $D'(2,2,n)\\ge 0$ for every $n\\in\\mathbb N$, including $n=0$.",
+      "id": "coefficient-nonnegativity",
+      "lean_fragment": "∀ n : ℕ, 0 ≤ andrewsElBachraouiD22Coeff n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "By Definition 2 and equation (3.1) of the paper, for $n>0$ this is equivalent to saying that among the prescribed two-color partitions of $n$, the number with an even number of even parts larger than the smallest part is at least the number with an odd number.",
+      "id": "partition-interpretation",
+      "lean_fragment": "∀ n : ℕ, 0 ≤ andrewsElBachraouiD22Coeff n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1e41c1795497eaf42eee52ce15b6be726f0bf1d4",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target gives the all-degree inequality over integers by taking the degree-n coefficient of an explicitly truncated product and sum.",
+      "credit": "George E. Andrews and Mohamed El Bachraoui proposed Conjecture 3 in arXiv:2507.09276v1 (2025). The trureturing Blueprint records the complete formal proof via AndrewsElBachraouiThree.result at e06a13acafb2078b0f9de23b9d7aeb845b287ea0.",
+      "motivation": "The series measures the difference between the two parity counts in the paper's family of two-color partitions.",
+      "statement": "For fixed parameters $(k,m)=(2,2)$, define the integers $D'(2,2,n)$ by the formal power series\n$$\n\\sum_{n\\ge 0} D'(2,2,n)q^n\n= \\sum_{j\\ge 0} q^{2(2j+2)}\n  \\frac{(q^{2j+4},q^{2j+6};q^2)_\\infty}\n       {(q^{2j+3};q^2)_\\infty^2},\n$$\nHere\n$$\n(a,b;q^2)_\\infty=(a;q^2)_\\infty(b;q^2)_\\infty,\n\\qquad\n(a;q^2)_\\infty=\\prod_{i\\ge 0}(1-aq^{2i}).\n$$\nProve that $D'(2,2,n)\\ge 0$ for every $n\\in\\mathbb N$, including $n=0$.\n\nBy Definition 2 and equation (3.1) of the paper, for $n>0$ this is equivalent to saying that among the prescribed two-color partitions of $n$, the number with an even number of even parts larger than the smallest part is at least the number with an odd number.",
+      "title": "Andrews and El Bachraoui’s Conjecture 3 on nonnegative coefficients of D′(2,2)"
+    },
+    "zh": {
+      "contribution": "Lean 目标用显式有限求和与乘积定义每一项整数系数，并断言包括零次项在内的全体项均非负。",
+      "credit": "George E. Andrews 与 Mohamed El Bachraoui 在 2025 年的 arXiv:2507.09276v1 中提出猜想 3。trureturing 在固定提交 e06a13acafb2078b0f9de23b9d7aeb845b287ea0 的 Blueprint 定理 1.1 中登记完整形式化证明。",
+      "motivation": "该级数的系数衡量论文定义的双色分拆中，大于最小部件的偶部件个数为偶数和为奇数时的计数差。",
+      "statement": "固定参数 $(k,m)=(2,2)$，用下列形式幂级数定义整数 $D'(2,2,n)$。\n$$\n\\sum_{n\\ge 0} D'(2,2,n)q^n\n= \\sum_{j\\ge 0} q^{2(2j+2)}\n  \\frac{(q^{2j+4},q^{2j+6};q^2)_\\infty}\n       {(q^{2j+3};q^2)_\\infty^2},\n$$\n其中\n$$\n(a,b;q^2)_\\infty=(a;q^2)_\\infty(b;q^2)_\\infty,\n\\qquad\n(a;q^2)_\\infty=\\prod_{i\\ge 0}(1-aq^{2i}).\n$$\n证明对每个 $n\\in\\mathbb N$（包括 $n=0$），都有 $D'(2,2,n)\\ge 0$。\n\n按论文定义 2 和式 (3.1)，当 $n>0$ 时，这等价于说，在符合该定义的 $n$ 的双色整数分拆中，大于最小部件的偶部件有偶数个的分拆数，至少与这类偶部件有奇数个的分拆数一样多。",
+      "title": "Andrews 与 El Bachraoui 猜想 3：双色分拆级数 D′(2,2) 的系数非负"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-024143-C9B9-AndrewsElBachraouiD22Positivity",
+  "review_scope": {
+    "boundary_cases": "The smallest summand degree is 4. In particular D′(2,2,0)=0, and n=0 is included in the Lean proposition. The paper states the partition interpretation for positive n.",
+    "correspondence": {
+      "conclusion": "The paper defines positivity as nonnegative coefficients in §1. Conjecture 3 asks for 0 ≤ D′(2,2,n) for every n, and the Lean proposition uses this precise inequality.",
+      "correspondence": "For i>n each numerator and inverse geometric factor agrees with 1 modulo q^(n+1), since all exponents are greater than n. For j>n the prefactor has degree 4j+4>n and the remaining factors have no negative powers. For d>0, the coefficients defined by d dividing the degree give the inverse of 1−q^d. With smallest part s=2j+2 occurring twice in blue, the green even parts start at s+2 and the additional blue even parts at s+4. Each larger even part of a given color may be chosen once, giving a negative sign for each choice. Odd parts start at s+1 and have independent multiplicities in both colors. Thus (3.1) identifies the coefficient with D₀−D₁.",
+      "definitions": "Equation (1.3) at k=m=2 has summand prefactor q^(4j+4), two numerator progressions with exponents 2j+4+2i and 2j+6+2i, and the square of the inverse progression at 2j+3+2i. For i>n each numerator and inverse geometric factor agrees with 1 modulo q^(n+1), since all exponents are greater than n. For j>n the prefactor has degree 4j+4>n and the remaining factors have no negative powers. For d>0, the coefficients defined by d dividing the degree give the inverse of 1−q^d.",
+      "hypotheses": "The parameters k and m are both fixed to 2. Every denominator exponent is positive and each denominator has constant term 1, so the coefficient can be read in ℤ[[q]]. There are no further hypotheses on n.",
+      "reviewer": "site-review-mw-t4GrEjZ0KsMtrfzRRQjGZwUQiL32aICNL-PBK2nw",
+      "scope": "Conjecture 3 covers the full fixed pair (2,2) for all coefficient indices. George E. Andrews and Mohamed El Bachraoui proposed Conjecture 3 in arXiv:2507.09276v1 (2025). The trureturing Blueprint records the complete formal proof via AndrewsElBachraouiThree.result at e06a13acafb2078b0f9de23b9d7aeb845b287ea0.",
+      "source_statement": "The paper defines positivity as nonnegative coefficients in §1. Conjecture 3 asks for 0 ≤ D′(2,2,n) for every n, and the Lean proposition uses this precise inequality."
+    },
+    "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Basic and defines the geometric factors directly. Equation (3.1) justifies the equivalent partition reading. The upstream theorem supplies a proof of the frozen proposition.",
+    "domains": "The coefficient index n ranges over all natural numbers, including zero, the summation and product indices j and i begin at zero, and the series coefficients lie in ℤ.",
+    "nonvacuity": "The target quantifies over an inhabited index type and has no antecedent. The summand j=0 gives coefficient 1 at n=4, and the constant coefficient is 0.",
+    "preparer": "site-publication-1e41c1795497eaf42eee52ce15b6be726f0bf1d4",
+    "reviewer": "site-review-mw-t4GrEjZ0KsMtrfzRRQjGZwUQiL32aICNL-PBK2nw",
+    "source_sha256": "a0fc3dd042feda9dd9f863bdfe9b59252ee112156e2e058d9b7e38ede91e0b63",
+    "target_digest": "36e7a3419ca8a8fecb6980590eb005d30b8054da3725812e53ac72ca761aca13"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George E. Andrews",
+      "Mohamed El Bachraoui"
+    ],
+    "locator": "arXiv:2507.09276v1, §3, Conjecture 3 (p. 4). Section 1 (p. 1), equation (1.3) and the definition of positive series, specify the coefficients and the inequality.",
+    "path": "README.md",
+    "prior_credit": "At trureturing revision e06a13acafb2078b0f9de23b9d7aeb845b287ea0, AndrewsElBachraouiThree.result proves all coefficients nonnegative for the fixed pair (2,2). The Blueprint's Theorem 1.1 records the result.",
+    "revision": "1e41c1795497eaf42eee52ce15b6be726f0bf1d4",
+    "sha256": "a0fc3dd042feda9dd9f863bdfe9b59252ee112156e2e058d9b7e38ede91e0b63"
+  },
+  "source_digest": "a0fc3dd042feda9dd9f863bdfe9b59252ee112156e2e058d9b7e38ede91e0b63",
+  "sources": {
+    "README.md": {
+      "sha256": "a0fc3dd042feda9dd9f863bdfe9b59252ee112156e2e058d9b7e38ede91e0b63"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Basic\n\nopen PowerSeries\nopen scoped BigOperators\n\n/-- The integer power series for `1 / (1 - q^d)` when `d > 0`. -/\nnoncomputable def andrewsElBachraouiGeometric (d : ℕ) : PowerSeries ℤ :=\n  PowerSeries.mk fun t => if d ∣ t then 1 else 0\n\n/-- The coefficient `D'(2,2,n)` in equation (1.3) of arXiv:2507.09276v1.\nTerms and factors indexed above `n` cannot affect this coefficient. -/\nnoncomputable def andrewsElBachraouiD22Coeff (n : ℕ) : ℤ :=\n  PowerSeries.coeff n\n    (∑ j ∈ Finset.range (n + 1), X ^ (2 * (2 * j + 2)) *\n      ∏ i ∈ Finset.range (n + 1),\n        ((1 - X ^ (2 * j + 4 + 2 * i)) * (1 - X ^ (2 * j + 6 + 2 * i)) *\n          andrewsElBachraouiGeometric (2 * j + 3 + 2 * i) ^ 2))\n\n/-- Andrews and El Bachraoui, §3, Conjecture 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 ≤ andrewsElBachraouiD22Coeff n\n",
+    "state": "preparing",
+    "target_digest": "36e7a3419ca8a8fecb6980590eb005d30b8054da3725812e53ac72ca761aca13"
+  },
+  "target_id": "proposition"
+}
