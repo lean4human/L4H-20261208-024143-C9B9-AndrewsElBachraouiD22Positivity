@@ -24,6 +24,30 @@
           "value": "猜想对每个分拆大小比较同一类双色整数分拆中，大于最小部件的偶部件数分别为偶数和奇数时的计数。逐项非负的证明给出对所有大小统一成立的比较。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest summand degree is 4. In particular D′(2,2,0)=0, and n=0 is included in the Lean proposition. The paper states the partition interpretation for positive n.",
+        "correspondence": {
+          "conclusion": "The paper defines positivity as nonnegative coefficients in §1. Conjecture 3 asks for 0 ≤ D′(2,2,n) for every n, and the Lean proposition uses this precise inequality.",
+          "correspondence": "For i>n each numerator and inverse geometric factor agrees with 1 modulo q^(n+1), since all exponents are greater than n. For j>n the prefactor has degree 4j+4>n and the remaining factors have no negative powers. For d>0, the coefficients defined by d dividing the degree give the inverse of 1−q^d. With smallest part s=2j+2 occurring twice in blue, the green even parts start at s+2 and the additional blue even parts at s+4. Each larger even part of a given color may be chosen once, giving a negative sign for each choice. Odd parts start at s+1 and have independent multiplicities in both colors. Thus (3.1) identifies the coefficient with D₀−D₁.",
+          "definitions": "Equation (1.3) at k=m=2 has summand prefactor q^(4j+4), two numerator progressions with exponents 2j+4+2i and 2j+6+2i, and the square of the inverse progression at 2j+3+2i. For i>n each numerator and inverse geometric factor agrees with 1 modulo q^(n+1), since all exponents are greater than n. For j>n the prefactor has degree 4j+4>n and the remaining factors have no negative powers. For d>0, the coefficients defined by d dividing the degree give the inverse of 1−q^d.",
+          "hypotheses": "The parameters k and m are both fixed to 2. Every denominator exponent is positive and each denominator has constant term 1, so the coefficient can be read in ℤ[[q]]. There are no further hypotheses on n.",
+          "reviewer": "site-review-mw-t4GrEjZ0KsMtrfzRRQjGZwUQiL32aICNL-PBK2nw",
+          "scope": "Conjecture 3 covers the full fixed pair (2,2) for all coefficient indices. George E. Andrews and Mohamed El Bachraoui proposed Conjecture 3 in arXiv:2507.09276v1 (2025). The trureturing Blueprint records the complete formal proof via AndrewsElBachraouiThree.result at e06a13acafb2078b0f9de23b9d7aeb845b287ea0.",
+          "source_statement": "The paper defines positivity as nonnegative coefficients in §1. Conjecture 3 asks for 0 ≤ D′(2,2,n) for every n, and the Lean proposition uses this precise inequality."
+        },
+        "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Basic and defines the geometric factors directly. Equation (3.1) justifies the equivalent partition reading. The upstream theorem supplies a proof of the frozen proposition.",
+        "domains": "The coefficient index n ranges over all natural numbers, including zero, the summation and product indices j and i begin at zero, and the series coefficients lie in ℤ.",
+        "evidence": {
+          "audit_sha256": "824287c9e59afb4a1dc62aa494273687dd4d3170a846d1f6c9889aec35228b80",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2b77cc3dc2c2c37504c735120fbde42f9f42bcde75b2ad5fbd232adb16541b41"
+        },
+        "nonvacuity": "The target quantifies over an inhabited index type and has no antecedent. The summand j=0 gives coefficient 1 at n=4, and the constant coefficient is 0.",
+        "preparer": "site-publication-1e41c1795497eaf42eee52ce15b6be726f0bf1d4",
+        "reviewer": "site-review-mw-t4GrEjZ0KsMtrfzRRQjGZwUQiL32aICNL-PBK2nw",
+        "source_sha256": "a0fc3dd042feda9dd9f863bdfe9b59252ee112156e2e058d9b7e38ede91e0b63",
+        "target_digest": "36e7a3419ca8a8fecb6980590eb005d30b8054da3725812e53ac72ca761aca13"
+      },
       "source": {
         "authors": [
           "George E. Andrews",
@@ -35,7 +59,7 @@
         "revision": "1e41c1795497eaf42eee52ce15b6be726f0bf1d4",
         "sha256": "a0fc3dd042feda9dd9f863bdfe9b59252ee112156e2e058d9b7e38ede91e0b63"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "36e7a3419ca8a8fecb6980590eb005d30b8054da3725812e53ac72ca761aca13"
     }
   }
